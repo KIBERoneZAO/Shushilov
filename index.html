@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎈 День защиты детей — 1 июня!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Pangolin&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #ffd200 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+            font-family: 'Comfortaa', cursive;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== FLOATING BALLOONS ===== */
+        .balloon-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 50px;
+            height: 65px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: floatUp linear infinite;
+            opacity: 0.85;
+            box-shadow: inset -8px -5px 15px rgba(0,0,0,0.1), 2px 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1.5px;
+            height: 40px;
+            background: rgba(255,255,255,0.5);
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 8px solid inherit;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(25deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        /* ===== STARS ===== */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            font-size: 20px;
+            animation: twinkle 2s ease-in-out infinite alternate;
+            opacity: 0.6;
+        }
+
+        @keyframes twinkle {
+            0% { transform: scale(0.8) rotate(0deg); opacity: 0.4; }
+            100% { transform: scale(1.3) rotate(180deg); opacity: 1; }
+        }
+
+        /* ===== MAIN CARD ===== */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px 35px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(255,255,255,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.8);
+            text-align: center;
+            animation: cardEntrance 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            transform: translateY(80px) scale(0.8);
+            opacity: 0;
+        }
+
+        @keyframes cardEntrance {
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+            background-size: 300% 300%;
+            border-radius: 33px;
+            z-index: -1;
+            animation: borderGlow 4s ease infinite;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== HEADER ===== */
+        .header-emoji {
+            font-size: 60px;
+            animation: bounce 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .title {
+            font-family: 'Pangolin', cursive;
+            font-size: 2.2em;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24, #f9ca24, #6bcb77, #4d96ff, #a55eea);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textShine 3s linear infinite;
+            margin: 10px 0;
+            line-height: 1.3;
+        }
+
+        @keyframes textShine {
+            to { background-position: 200% center; }
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        /* ===== IMAGE PLACEHOLDER ===== */
+        .image-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto 25px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .image-container:hover {
+            transform: scale(1.02);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            min-height: 250px;
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { transform: rotate(360deg); }
+        }
+
+        .image-placeholder .placeholder-icon {
+            font-size: 60px;
+            z-index: 1;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .image-placeholder .placeholder-text {
+            font-size: 0.9em;
+            color: #888;
+            z-index: 1;
+        }
+
+        /* ===== GREETING TEXT ===== */
+        .greeting-text {
+            font-family: 'Pangolin', cursive;
+            font-size: 1.15em;
+            color: #444;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .greeting-text .highlight {
+            color: #ff6b6b;
+            font-weight: 700;
+        }
+
+        /* ===== BUTTONS ===== */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            position: relative;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 16px;
+            font-family: 'Comfortaa', cursive;
+            font-size: 0.9em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        .btn-confetti {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+
+        .btn-hearts {
+            background: linear-gradient(135deg, #a55eea, #8854d0);
+            color: white;
+        }
+
+        .btn-music {
+            background: linear-gradient(135deg, #6bcb77, #20bf6b);
+            color: white;
+        }
+
+        .btn-wish {
+            background: linear-gradient(135deg, #4d96ff, #3867d6);
+            color: white;
+        }
+
+        .btn-balloon {
+            background: linear-gradient(135deg, #ffd93d, #f9ca24);
+            color: #333;
+            grid-column: 1 / -1;
+        }
+
+        .btn-full {
+            grid-column: 1 / -1;
+        }
+
+        .btn-rainbow {
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #a55eea);
+            background-size: 200% auto;
+            color: white;
+            animation: textShine 3s linear infinite;
+        }
+
+        /* ===== CONGRATULATION MESSAGE ===== */
+        .congrats-message {
+            display: none;
+            background: linear-gradient(135deg, #fff9c4, #fff3e0);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 15px;
+            animation: fadeInUp 0.5s ease forwards;
+            font-family: 'Pangolin', cursive;
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .congrats-message.visible {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== CONFETTI CANVAS ===== */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* ===== FLOATING EMOJI ===== */
+        .floating-emoji {
+            position: fixed;
+            font-size: 30px;
+            pointer-events: none;
+            z-index: 999;
+            animation: floatEmoji 3s ease-out forwards;
+        }
+
+        @keyframes floatEmoji {
+            0% {
+                transform: translateY(0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-400px) scale(0.3) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== HEARTS ANIMATION ===== */
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 24px;
+            animation: heartFloat 2.5s ease-out forwards;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0) scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-150px) scale(1.2) rotate(15deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-350px) scale(0.5) rotate(-15deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== COUNTER ===== */
+        .counter-section {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 12px;
+            font-size: 0.85em;
+            color: #888;
+        }
+
+        .counter-section span {
+            font-weight: 700;
+            color: #ff6b6b;
+            font-size: 1.2em;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 20px;
+            font-size: 0.8em;
+            color: rgba(255,255,255,0.8);
+            z-index: 10;
+            text-align: center;
+        }
+
+        /* ===== MUSIC VISUALIZER ===== */
+        .music-visualizer {
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 4px;
+            height: 40px;
+            margin: 10px 0;
+        }
+
+        .music-visualizer.active {
+            display: flex;
+        }
+
+        .music-bar {
+            width: 6px;
+            background: linear-gradient(to top, #6bcb77, #20bf6b);
+            border-radius: 3px;
+            animation: musicBar 0.8s ease-in-out infinite alternate;
+        }
+
+        .music-bar:nth-child(1) { height: 15px; animation-delay: 0s; }
+        .music-bar:nth-child(2) { height: 25px; animation-delay: 0.1s; }
+        .music-bar:nth-child(3) { height: 35px; animation-delay: 0.2s; }
+        .music-bar:nth-child(4) { height: 20px; animation-delay: 0.3s; }
+        .music-bar:nth-child(5) { height: 30px; animation-delay: 0.15s; }
+        .music-bar:nth-child(6) { height: 18px; animation-delay: 0.25s; }
+        .music-bar:nth-child(7) { height: 28px; animation-delay: 0.05s; }
+
+        @keyframes musicBar {
+            0% { transform: scaleY(0.3); }
+            100% { transform: scaleY(1.5); }
+        }
+
+        /* ===== WISH MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: white;
+            border-radius: 24px;
+            padding: 35px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: #333;
+        }
+
+        .modal h2 {
+            font-family: 'Pangolin', cursive;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+
+        .modal p {
+            font-size: 1.05em;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .modal-emoji {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        /* ===== RAINBOW EFFECT ===== */
+        .rainbow-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 500;
+            pointer-events: none;
+            animation: rainbowPulse 2s ease forwards;
+        }
+
+        .rainbow-overlay.active {
+            display: block;
+        }
+
+        @keyframes rainbowPulse {
+            0% { opacity: 0; }
+            50% { opacity: 0.3; }
+            100% { opacity: 0; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .card {
+                padding: 25px 20px;
+                border-radius: 20px;
+            }
+
+            .title {
+                font-size: 1.6em;
+            }
+
+            .buttons-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-balloon {
+                grid-column: auto;
+            }
+
+            .header-emoji {
+                font-size: 45px;
+            }
+
+            .greeting-text {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Balloons Background -->
+    <div class="balloon-container" id="balloonContainer"></div>
+
+    <!-- Stars Background -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Rainbow Overlay -->
+    <div class="rainbow-overlay" id="rainbowOverlay" style="background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #a55eea);"></div>
+
+    <!-- Main Card -->
+    <div class="card">
+        <div class="header-emoji">👧🏽👦🏻</div>
+        <h1 class="title">С Днём защиты детей!</h1>
+        <p class="subtitle">✨ 1 июня — праздник счастливых улыбок ✨</p>
+
+        <!-- Image Area — замените src на путь к вашей картинке -->
+        <div class="image-container" id="imageContainer" onclick="launchHearts(event)">
+            <div class="image-placeholder" id="imagePlaceholder">
+                <span class="placeholder-icon">🖼️</span>
+                <span class="placeholder-text">Нажмите, чтобы добавить вашу картинку</span>
+                <input type="file" id="imageUpload" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
+            </div>
+        </div>
+
+        <!-- Music Visualizer -->
+        <div class="music-visualizer" id="musicVisualizer">
+            <div class="music-bar"></div>
+            <div class="music-bar"></div>
+            <div class="music-bar"></div>
+            <div class="music-bar"></div>
+            <div class="music-bar"></div>
+            <div class="music-bar"></div>
+            <div class="music-bar"></div>
+        </div>
+
+        <p class="greeting-text">
+            Пусть каждый ребёнок на планете растёт в <span class="highlight">любви</span> и <span class="highlight">тепле</span>! 🌍💛<br>
+            Желаем всем детям <span class="highlight">счастливого детства</span>, верных друзей, ярких открытий и исполнения заветных мечт! 🎠🌈
+        </p>
+
+        <!-- Interactive Buttons -->
+        <div class="buttons-grid">
+            <button class="btn btn-confetti" onclick="launchConfetti()">🎉 Конфетти</button>
+            <button class="btn btn-hearts" onclick="launchHeartsFromCenter()">💖 Сердечки</button>
+            <button class="btn btn-music" onclick="toggleMusic()">🎵 Музыка</button>
+            <button class="btn btn-wish" onclick="showWish()">🌟 Пожелание</button>
+            <button class="btn btn-balloon" onclick="launchBalloons()">🎈 Запустить шары</button>
+            <button class="btn btn-rainbow btn-full" onclick="rainbowMode()">🌈 Радужный режим</button>
+        </div>
+
+        <!-- Congratulation Message -->
+        <div class="congrats-message" id="congratsMessage"></div>
+
+        <!-- Counter -->
+        <div class="counter-section">
+            🎁 Подарков отправлено: <span id="counter">0</span>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>С любовью ко всем детям мира 💕 2026</p>
+    </div>
+
+    <!-- Wish Modal -->
+    <div class="modal-overlay" id="wishModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeWish()">✕</button>
+            <div class="modal-emoji" id="modalEmoji">🌟</div>
+            <h2 id="modalTitle">Пожелание</h2>
+            <p id="modalText"></p>
+            <button class="btn btn-confetti" onclick="closeWish()" style="width:100%">Спасибо! 💛</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== COUNTER =====
+        let counter = 0;
+
+        function incrementCounter() {
+            counter++;
+            document.getElementById('counter').textContent = counter;
+            const counterEl = document.getElementById('counter');
+            counterEl.style.transform = 'scale(1.5)';
+            setTimeout(() => counterEl.style.transform = 'scale(1)', 300);
+        }
+
+        // ===== BALLOONS BACKGROUND =====
+        function createBackgroundBalloons() {
+            const container = document.getElementById('balloonContainer');
+            const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#a55eea', '#ff9ff3', '#feca57', '#48dbfb'];
+
+            for (let i = 0; i < 12; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = Math.random() * 100 + '%';
+                balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.animationDuration = (8 + Math.random() * 10) + 's';
+                balloon.style.animationDelay = (Math.random() * 15) + 's';
+                balloon.style.width = (35 + Math.random() * 30) + 'px';
+                balloon.style.height = (45 + Math.random() * 35) + 'px';
+                container.appendChild(balloon);
+            }
+        }
+
+        // ===== STARS =====
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            const emojis = ['⭐', '✨', '🌟', '💫'];
+
+            for (let i = 0; i < 20; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = (Math.random() * 3) + 's';
+                star.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+                star.style.fontSize = (14 + Math.random() * 18) + 'px';
+                container.appendChild(star);
+            }
+        }
+
+        // ===== CONFETTI =====
+        function launchConfetti() {
+            incrementCounter();
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#a55eea', '#ff9ff3', '#feca57', '#48dbfb', '#ff9f43', '#ee5a24'];
+
+            for (let i = 0; i < 200; i++) {
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 20,
+                    vy: (Math.random() - 1) * 18 - 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 8 + 4,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    gravity: 0.3 + Math.random() * 0.2,
+                    opacity: 1,
+                    shape: Math.random() > 0.5 ? 'rect' : 'circle'
+                });
+            }
+
+            let frame = 0;
+            const maxFrames = 180;
+
+            function animate() {
+                if (frame > maxFrames) {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    return;
+                }
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.vy += p.gravity;
+                    p.y += p.vy;
+                    p.rotation += p.rotationSpeed;
+                    p.vx *= 0.99;
+
+                    if (frame > maxFrames - 40) {
+                        p.opacity -= 0.025;
+                    }
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation * Math.PI / 180);
+                    ctx.globalAlpha = Math.max(0, p.opacity);
+                    ctx.fillStyle = p.color;
+
+                    if (p.shape === 'rect') {
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    ctx.restore();
+                });
+
+                frame++;
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+            showMessage('🎉 Ура! Конфетти летят! 🎊');
+        }
+
+        // ===== HEARTS =====
+        function launchHeartsFromCenter() {
+            incrementCounter();
+            const emojis = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🤍', '🩷', '🩵'];
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-particle';
+                    heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    heart.style.left = (centerX + (Math.random() - 0.5) * 200) + 'px';
+                    heart.style.top = (centerY + (Math.random() - 0.5) * 100) + 'px';
+                    heart.style.fontSize = (20 + Math.random() * 25) + 'px';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 80);
+            }
+
+            showMessage('💖 Любовь и нежность для всех детей! 💖');
+        }
+
+        function launchHearts(event) {
+            const emojis = ['❤️', '🧡', '💛', '💚', '💙', '💜'];
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-particle';
+                    heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    heart.style.left = (event.clientX + (Math.random() - 0.5) * 60) + 'px';
+                    heart.style.top = (event.clientY + (Math.random() - 0.5) * 60) + 'px';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 60);
+            }
+        }
+
+        // ===== MUSIC =====
+        let isMusicPlaying = false;
+        let audioCtx = null;
+        let oscillators = [];
+
+        function toggleMusic() {
+            incrementCounter();
+            const visualizer = document.getElementById('musicVisualizer');
+
+            if (!isMusicPlaying) {
+                isMusicPlaying = true;
+                visualizer.classList.add('active');
+                playMelody();
+                showMessage('🎵 Музыка играет! Наслаждайтесь! 🎶');
+            } else {
+                isMusicPlaying = false;
+                visualizer.classList.remove('active');
+                stopMelody();
+                showMessage('🔇 Музыка остановлена');
+            }
+        }
+
+        function playMelody() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            // Простая мелодия "Happy Birthday" / детская мелодия
+            const notes = [
+                { freq: 523.25, dur: 0.3 }, // C5
+                { freq: 523.25, dur: 0.3 }, // C5
+                { freq: 587.33, dur: 0.6 }, // D5
+                { freq: 523.25, dur: 0.6 }, // C5
+                { freq: 698.46, dur: 0.6 }, // F5
+                { freq: 659.25, dur: 1.0 }, // E5
+
+                { freq: 523.25, dur: 0.3 }, // C5
+                { freq: 523.25, dur: 0.3 }, // C5
+                { freq: 587.33, dur: 0.6 }, // D5
+                { freq: 523.25, dur: 0.6 }, // C5
+                { freq: 783.99, dur: 0.6 }, // G5
+                { freq: 698.46, dur: 1.0 }, // F5
+
+                { freq: 523.25, dur: 0.3 }, // C5
+                { freq: 523.25, dur: 0.3 }, // C5
+                { freq: 1046.5, dur: 0.6 }, // C6
+                { freq: 880.0, dur: 0.6 },  // A5
+                { freq: 698.46, dur: 0.6 }, // F5
+                { freq: 659.25, dur: 0.6 }, // E5
+                { freq: 587.33, dur: 0.6 }, // D5
+
+                { freq: 932.33, dur: 0.3 }, // Bb5
+                { freq: 932.33, dur: 0.3 }, // Bb5
+                { freq: 880.0, dur: 0.6 },  // A5
+                { freq: 698.46, dur: 0.6 }, // F5
+                { freq: 783.99, dur: 0.6 }, // G5
+                { freq: 698.46, dur: 1.2 }, // F5
+            ];
+
+            let time = audioCtx.currentTime + 0.1;
+            const gainNode = audioCtx.createGain();
+            gainNode.gain.value = 0.15;
+            gainNode.connect(audioCtx.destination);
+
+            notes.forEach(note => {
+                const osc = audioCtx.createOscillator();
+                osc.type = 'sine';
+                osc.frequency.value = note.freq;
+                osc.connect(gainNode);
+                osc.start(time);
+                osc.stop(time + note.dur * 0.9);
+                oscillators.push(osc);
+                time += note.dur;
+            });
+
+            // Loop
+            const totalDuration = notes.reduce((sum, n) => sum + n.dur, 0) * 1000;
+            if (isMusicPlaying) {
+                window.musicTimeout = setTimeout(() => {
+                    if (isMusicPlaying) playMelody();
+                }, totalDuration);
+            }
+        }
+
+        function stopMelody() {
+            oscillators.forEach(osc => {
+                try { osc.stop(); } catch(e) {}
+            });
+            oscillators = [];
+            if (window.musicTimeout) clearTimeout(window.musicTimeout);
+        }
+
+        // ===== WISHES =====
+        const wishes = [
+            { emoji: '🌈', title: 'Ярких дней!', text: 'Пусть каждый день будет наполнен яркими красками, смехом и радостью! Пусть небо всегда будет голубым, а солнце — тёплым!' },
+            { emoji: '🦋', title: 'Лёгкости!', text: 'Пусть ваше детство будет лёгким и беззаботным, как полёт бабочки! Мечтайте, играйте и будьте счастливы!' },
+            { emoji: '🎠', title: 'Волшебства!', text: 'Желаем, чтобы каждый день приносил маленькое чудо! Пусть сбываются самые заветные мечты!' },
+            { emoji: '📚', title: 'Открытий!', text: 'Пусть мир будет полной удивительных открытий! Учитесь, исследуйте и никогда не переставайте удивляться!' },
+            { emoji: '👨‍👩‍👧‍👦', title: 'Любви!', text: 'Пусть вас всегда окружают любящие люди! Семья, друзья и близкие — пусть они будут вашей опорой и радостью!' },
+            { emoji: '🌍', title: 'Мира!', text: 'Пусть на всей планете царит мир! Каждый ребёнок заслуживает безопасного и счастливого детства!' },
+            { emoji: '⭐', title: 'Успехов!', text: 'Пусть каждая звёздочка на небе исполняет ваше желание! Вы — самые лучшие, самые умные и самые талантливые!' },
+            { emoji: '🎨', title: 'Творчества!', text: 'Рисуйте, пойте, танцуйте, создавайте! Мир ждёт ваших талантов и идей!' },
+        ];
+
+        let lastWishIndex = -1;
+
+        function showWish() {
+            incrementCounter();
+            let index;
+            do {
+                index = Math.floor(Math.random() * wishes.length);
+            } while (index === lastWishIndex);
+            lastWishIndex = index;
+
+            const wish = wishes[index];
+            document.getElementById('modalEmoji').textContent = wish.emoji;
+            document.getElementById('modalTitle').textContent = wish.title;
+            document.getElementById('modalText').textContent = wish.text;
+            document.getElementById('wishModal').classList.add('active');
+        }
+
+        function closeWish() {
+            document.getElementById('wishModal').classList.remove('active');
+        }
+
+        // Close modal on overlay click
+        document.getElementById('wishModal').addEventListener('click', function(e) {
+            if (e.target === this) closeWish();
+        });
+
+        // ===== BALLOONS =====
+        function launchBalloons() {
+            incrementCounter();
+            const container = document.getElementById('balloonContainer');
+            const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#a55eea', '#ff9ff3', '#feca57', '#48dbfb'];
+
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloon';
+                    balloon.style.left = Math.random() * 100 + '%';
+                    balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    balloon.style.animationDuration = (5 + Math.random() * 5) + 's';
+                    balloon.style.animationDelay = '0s';
+                    balloon.style.width = (40 + Math.random() * 30) + 'px';
+                    balloon.style.height = (50 + Math.random() * 40) + 'px';
+                    balloon.style.zIndex = '100';
+                    container.appendChild(balloon);
+
+                    // Clean up
+                    setTimeout(() => balloon.remove(), 12000);
+                }, i * 100);
+            }
+
+            showMessage('🎈 Шары летят! Ура! 🎈');
+        }
+
+        // ===== RAINBOW MODE =====
+        function rainbowMode() {
+            incrementCounter();
+            const overlay = document.getElementById('rainbowOverlay');
+            overlay.classList.add('active');
+
+            // Rainbow burst of confetti
+            launchConfetti();
+            launchBalloons();
+
+            setTimeout(() => {
+                overlay.classList.remove('active');
+            }, 2000);
+
+            showMessage('🌈 Радужное настроение активировано! 🌈');
+        }
+
+        // ===== MESSAGE =====
+        function showMessage(text) {
+            const el = document.getElementById('congratsMessage');
+            el.textContent = text;
+            el.classList.remove('visible');
+
+            // Force reflow
+            void el.offsetWidth;
+            el.classList.add('visible');
+
+            // Auto hide after 4 seconds
+            setTimeout(() => {
+                el.classList.remove('visible');
+            }, 4000);
+        }
+
+        // ===== IMAGE UPLOAD =====
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const container = document.getElementById('imageContainer');
+                container.innerHTML = `<img src="${e.target.result}" alt="Ваша картинка" style="width:100%;display:block;">`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        document.getElementById('imageContainer').addEventListener('click', function(e) {
+            // Only trigger file upload if placeholder is shown
+            const placeholder = document.getElementById('imagePlaceholder');
+            if (placeholder && !placeholder.querySelector('img')) {
+                document.getElementById('imageUpload').click();
+            }
+        });
+
+        // ===== SPARKLE ON MOUSE MOVE =====
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.92) {
+                const sparkle = document.createElement('div');
+                sparkle.style.cssText = `
+                    position: fixed;
+                    left: ${e.clientX}px;
+                    top: ${e.clientY}px;
+                    pointer-events: none;
+                    z-index: 9999;
+                    font-size: ${10 + Math.random() * 15}px;
+                    animation: floatEmoji 1.5s ease-out forwards;
+                `;
+                sparkle.textContent = ['✨', '⭐', '💫', '🌟'][Math.floor(Math.random() * 4)];
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1500);
+            }
+        });
+
+        // ===== INIT =====
+        window.addEventListener('DOMContentLoaded', function() {
+            createBackgroundBalloons();
+            createStars();
+
+            // Welcome message
+            setTimeout(() => {
+                showMessage('🎈 Добро пожаловать! Нажмите на кнопки для магии! ✨');
+            }, 1500);
+        });
+
+        // Handle resize
+        window.addEventListener('resize', function() {
+            const canvas = document.getElementById('confetti-canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
